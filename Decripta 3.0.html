@@ -1,8 +1,9 @@
+<!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cifrario di Cesare</title>
+    <title>Cifrario di Cesare - Decripta 3.0</title>
     <style>
         :root {
             --primary: #4f46e5;
@@ -35,17 +36,9 @@
             max-width: 700px;
         }
 
-        .top-nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
         .back-link {
             display: inline-block;
+            margin-bottom: 20px;
             color: var(--primary);
             text-decoration: none;
             font-weight: 600;
@@ -136,7 +129,6 @@
             transform: scale(0.98);
         }
 
-        /* Sezione Risultato */
         .result-container {
             background: var(--card-bg);
             padding: 24px 30px;
@@ -175,10 +167,7 @@
 <body>
 
     <div class="container">
-        <div class="top-nav">
-            <a href="index.html" class="back-link">&larr; Torna alla Home (Index)</a>
-            <a href="Decripta 3.0.html" class="back-link">Vai a Decripta &rarr;</a>
-        </div>
+        <a href="index.html" class="back-link">&larr; Torna alla Home (Index)</a>
 
         <h2>Cifrario di Cesare</h2>
 
@@ -212,7 +201,6 @@
                 return;
             }
 
-            // Normalizza la chiave (funziona anche con numeri > 26 o negativi)
             const shift = ((parseInt(chiaveInput) % 26) + 26) % 26;
             let fraseCifrata = "";
 
