@@ -1,1 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 4 - Riepilogo Dati | TPS Riccardo</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --input-bg: #0d1117;
+            --muted-text: #8b949e;
+        }
 
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            color: var(--muted-text);
+        }
+
+        main {
+            flex: 1;
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .section-title {
+            color: var(--muted-text);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .result-box {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .result-box p {
+            margin: 0.3rem 0;
+        }
+
+        .result-box strong {
+            color: var(--muted-text);
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .btn-danger {
+            background-color: #21262d;
+            border: 1px solid var(--border-color);
+            color: #f85149;
+        }
+
+        .btn-danger:hover {
+            background-color: #da3633;
+            border-color: #f85149;
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background-color: #21262d;
+            border: 1px solid var(--border-color);
+            color: var(--accent-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #30363d;
+            border-color: #8b949e;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--muted-text);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Repository TPS</h1>
+        <p>Esercitazione Multi-Pagina — Step 4 di 4</p>
+    </header>
+
+    <main>
+        <a href="pagina1.html" class="back-link">&larr; Torna ai Dati Personali (Pagina 1)</a>
+
+        <div class="card">
+            <h2>4. Riepilogo Dati</h2>
+
+            <div class="section-title">Dati Personali</div>
+            <div class="result-box">
+                <p><strong>Nome:</strong> <span id="mostraNome">—</span></p>
+                <p><strong>Cognome:</strong> <span id="mostraCognome">—</span></p>
+                <p><strong>Età:</strong> <span id="mostraEta">—</span></p>
+                <p><strong>Sesso:</strong> <span id="mostraSesso">—</span></p>
+            </div>
+
+            <div class="section-title">Dati di Spedizione</div>
+            <div class="result-box">
+                <p><strong>Indirizzo:</strong> <span id="mostraIndirizzoSped">—</span></p>
+                <p><strong>Città:</strong> <span id="mostraCittaSped">—</span></p>
+                <p><strong>Nazione:</strong> <span id="mostraNazioneSped">—</span></p>
+            </div>
+
+            <div class="section-title">Dati di Fatturazione</div>
+            <div class="result-box">
+                <p><strong>Indirizzo:</strong> <span id="mostraIndirizzoFatt">—</span></p>
+                <p><strong>Città:</strong> <span id="mostraCittaFatt">—</span></p>
+                <p><strong>Nazione:</strong> <span id="mostraNazioneFatt">—</span></p>
+                <p><strong>Codice Fiscale:</strong> <span id="mostraCF">—</span></p>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn btn-danger" onclick="cancellaTutto()">
+                    Cancella dati salvati
+                    <span>&#10005;</span>
+                </button>
+
+                <a href="pagina1.html" class="btn btn-secondary">
+                    Ricomincia da capo (Pagina 1)
+                    <span>&#8634;</span>
+                </a>
+
+                <a href="index.html" class="btn btn-secondary">
+                    Torna all'Index della Repository
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 riccardoaldo10-rgb. Tutti i diritti riservati.</p>
+    </footer>
+
+    <script>
+        let dati = JSON.parse(localStorage.getItem("datiUtente"));
+
+        document.getElementById("mostraNome").innerText = dati[0];
+        document.getElementById("mostraCognome").innerText = dati[1];
+        document.getElementById("mostraEta").innerText = dati[2];
+        document.getElementById("mostraSesso").innerText = dati[3];
+
+        document.getElementById("mostraIndirizzoSped").innerText = dati[4];
+        document.getElementById("mostraCittaSped").innerText = dati[5];
+        document.getElementById("mostraNazioneSped").innerText = dati[6];
+
+        document.getElementById("mostraIndirizzoFatt").innerText = dati[7];
+        document.getElementById("mostraCittaFatt").innerText = dati[8];
+        document.getElementById("mostraNazioneFatt").innerText = dati[9];
+        document.getElementById("mostraCF").innerText = dati[10];
+
+        function cancellaTutto() {
+            localStorage.clear();
+            alert("Dati cancellati!");
+        }
+    </script>
+
+</body>
+</html>
