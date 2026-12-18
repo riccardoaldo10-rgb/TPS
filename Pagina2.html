@@ -1,1 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 2 - Dati di Spedizione | TPS Riccardo</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --input-bg: #0d1117;
+            --muted-text: #8b949e;
+        }
 
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            color: var(--muted-text);
+        }
+
+        main {
+            flex: 1;
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        label {
+            display: block;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.65rem 0.85rem;
+            color: var(--text-color);
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #238636;
+            border: 1px solid rgba(240, 246, 252, 0.1);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #2ea043;
+        }
+
+        .btn-secondary {
+            background-color: #21262d;
+            border: 1px solid var(--border-color);
+            color: var(--accent-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #30363d;
+            border-color: #8b949e;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--muted-text);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Repository TPS</h1>
+        <p>Esercitazione Multi-Pagina — Step 2 di 4</p>
+    </header>
+
+    <main>
+        <a href="pagina1.html" class="back-link">&larr; Torna ai Dati Personali</a>
+
+        <div class="card">
+            <h2>2. Dati di Spedizione</h2>
+
+            <div class="form-group">
+                <label for="indirizzoSped">Indirizzo</label>
+                <input type="text" id="indirizzoSped" placeholder="Via / Piazza e numero...">
+            </div>
+
+            <div class="form-group">
+                <label for="cittaSped">Città</label>
+                <input type="text" id="cittaSped" placeholder="Es. Milano">
+            </div>
+
+            <div class="form-group">
+                <label for="nazioneSped">Nazione</label>
+                <input type="text" id="nazioneSped" placeholder="Es. Italia">
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn btn-primary" onclick="salvaDati()">
+                    Salva dati
+                    <span>&#10003;</span>
+                </button>
+
+                <a href="pagina3.html" class="btn btn-secondary">
+                    Vai alla Fatturazione
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 riccardoaldo10-rgb. Tutti i diritti riservati.</p>
+    </footer>
+
+    <script>
+        function salvaDati() {
+            let dati = JSON.parse(localStorage.getItem("datiUtente"));
+
+            dati[4] = document.getElementById("indirizzoSped").value;
+            dati[5] = document.getElementById("cittaSped").value;
+            dati[6] = document.getElementById("nazioneSped").value;
+
+            localStorage.setItem("datiUtente", JSON.stringify(dati));
+            alert("Dati di spedizione salvati!");
+        }
+    </script>
+
+</body>
+</html>
