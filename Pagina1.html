@@ -1,1 +1,173 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 1 - Dati Personali</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
 
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #58a6ff;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #8b949e;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: #f0f6fc;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #58a6ff;
+        }
+
+        .btn-action {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #21262d;
+            border: 1px solid #30363d;
+            padding: 16px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #f0f6fc;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-action:hover {
+            border-color: #58a6ff;
+            background: #282e36;
+            transform: translateY(-2px);
+        }
+
+        .btn-action span {
+            color: #8b949e;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <a href="index.html" class="back-link">← Torna alla Repository</a>
+        <h1>1. Dati Personali</h1>
+
+        <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" placeholder="Inserisci il nome...">
+        </div>
+
+        <div class="form-group">
+            <label for="cognome">Cognome</label>
+            <input type="text" id="cognome" placeholder="Inserisci il cognome...">
+        </div>
+
+        <div class="form-group">
+            <label for="eta">Età</label>
+            <input type="number" id="eta" placeholder="Es. 18">
+        </div>
+
+        <div class="form-group">
+            <label for="sesso">Sesso</label>
+            <select id="sesso">
+                <option value="Maschio">Maschio</option>
+                <option value="Femmina">Femmina</option>
+                <option value="Altro">Altro</option>
+            </select>
+        </div>
+
+        <button class="btn-action" onclick="salvaDati()">
+            Salva dati
+            <span>✓</span>
+        </button>
+
+        <a href="pagina2.html" class="btn-action">
+            Vai alla Spedizione
+            <span>→</span>
+        </a>
+    </div>
+
+    <script>
+        function salvaDati() {
+            let dati = [];
+
+            dati[0] = document.getElementById("nome").value;
+            dati[1] = document.getElementById("cognome").value;
+            dati[2] = document.getElementById("eta").value;
+            dati[3] = document.getElementById("sesso").value;
+
+            localStorage.setItem("datiUtente", JSON.stringify(dati));
+            alert("Dati personali salvati!");
+        }
+    </script>
+
+</body>
+</html>
