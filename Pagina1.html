@@ -3,225 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Step 1 - Dati Personali | TPS Riccardo</title>
+    <title>Step 1 - Dati Personali</title>
     <style>
-        :root {
-            --bg-color: #0d1117;
-            --text-color: #c9d1d9;
-            --accent-color: #58a6ff;
-            --card-bg: #161b22;
-            --border-color: #30363d;
-            --input-bg: #0d1117;
-            --muted-text: #8b949e;
-        }
-
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at top left, #1e293b, #0f172a 70%);
+            color: #f8fafc;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
         }
 
-        header {
-            background-color: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            padding: 2rem 1rem;
-            text-align: center;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 2rem;
-            color: var(--accent-color);
-        }
-
-        header p {
-            margin: 0.5rem 0 0;
-            color: var(--muted-text);
-        }
-
-        main {
-            flex: 1;
-            max-width: 600px;
-            margin: 2rem auto;
-            padding: 0 1rem;
+        .container {
             width: 100%;
+            max-width: 520px;
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
 
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .card h2 {
-            margin-top: 0;
-            color: var(--accent-color);
-            font-size: 1.4rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.25rem;
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
         }
 
         .back-link {
-            display: inline-block;
-            color: var(--accent-color);
+            color: #94a3b8;
             text-decoration: none;
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
         }
 
         .back-link:hover {
-            text-decoration: underline;
+            color: #38bdf8;
+        }
+
+        .step-badge {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-track {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            border-radius: 999px;
+            background: #334155;
+        }
+
+        .progress-bar.active {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
         }
 
         .form-group {
-            margin-bottom: 1.1rem;
+            margin-bottom: 18px;
         }
 
         label {
             display: block;
-            color: var(--text-color);
-            font-size: 0.9rem;
-            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
             font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 6px;
         }
 
         input, select {
             width: 100%;
-            background-color: var(--input-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 0.65rem 0.85rem;
-            color: var(--text-color);
-            font-size: 1rem;
-            font-family: inherit;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 13px 16px;
+            color: #f8fafc;
+            font-size: 0.95rem;
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         input:focus, select:focus {
-            border-color: var(--accent-color);
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
         }
 
-        .actions {
+        .btn-group {
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
-            margin-top: 1.5rem;
+            gap: 12px;
+            margin-top: 26px;
         }
 
         .btn {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: 600;
-            font-family: inherit;
-            text-decoration: none;
             cursor: pointer;
-            transition: background-color 0.2s, border-color 0.2s;
+            border: none;
+            transition: transform 0.15s, opacity 0.2s;
         }
 
-        .btn-primary {
-            background-color: #238636;
-            border: 1px solid rgba(240, 246, 252, 0.1);
+        .btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #10b981, #059669);
             color: #ffffff;
         }
 
-        .btn-primary:hover {
-            background-color: #2ea043;
-        }
-
-        .btn-secondary {
-            background-color: #21262d;
-            border: 1px solid var(--border-color);
-            color: var(--accent-color);
-        }
-
-        .btn-secondary:hover {
-            background-color: #30363d;
-            border-color: #8b949e;
-            text-decoration: none;
-        }
-
-        footer {
-            text-align: center;
-            padding: 1.5rem;
-            border-top: 1px solid var(--border-color);
-            background-color: var(--card-bg);
-            color: var(--muted-text);
-            font-size: 0.9rem;
+        .btn-next {
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            color: #ffffff;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Repository TPS</h1>
-        <p>Esercitazione Multi-Pagina — Step 1 di 4</p>
-    </header>
-
-    <main>
-        <a href="index.html" class="back-link">&larr; Torna all'Index della Repository</a>
-
-        <div class="card">
-            <h2>1. Dati Personali</h2>
-
-            <div class="form-group">
-                <label for="nome">Nome</label>
-                <input type="text" id="nome" placeholder="Inserisci il nome...">
-            </div>
-
-            <div class="form-group">
-                <label for="cognome">Cognome</label>
-                <input type="text" id="cognome" placeholder="Inserisci il cognome...">
-            </div>
-
-            <div class="form-group">
-                <label for="eta">Età</label>
-                <input type="number" id="eta" placeholder="Es. 18">
-            </div>
-
-            <div class="form-group">
-                <label for="sesso">Sesso</label>
-                <select id="sesso">
-                    <option value="Maschio">Maschio</option>
-                    <option value="Femmina">Femmina</option>
-                    <option value="Altro">Altro</option>
-                </select>
-            </div>
-
-            <div class="actions">
-                <button type="button" class="btn btn-primary" onclick="salvaDati()">
-                    Salva dati
-                    <span>&#10003;</span>
-                </button>
-
-                <a href="Pagina2.html" class="btn btn-secondary">
-                    Vai alla Spedizione
-                    <span>&rarr;</span>
-                </a>
-            </div>
+    <div class="container">
+        <div class="top-bar">
+            <a href="index.html" class="back-link">&larr; Torna all'Index</a>
+            <span class="step-badge">STEP 1 DI 4</span>
         </div>
-    </main>
 
-    <footer>
-        <p>&copy; 2026 riccardoaldo10-rgb. Tutti i diritti riservati.</p>
-    </footer>
+        <div class="progress-track">
+            <div class="progress-bar active"></div>
+            <div class="progress-bar"></div>
+            <div class="progress-bar"></div>
+            <div class="progress-bar"></div>
+        </div>
+
+        <h1>Dati Personali</h1>
+        <p class="subtitle">Inserisci le tue informazioni anagrafiche di base.</p>
+
+        <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" placeholder="Inserisci il nome...">
+        </div>
+
+        <div class="form-group">
+            <label for="cognome">Cognome</label>
+            <input type="text" id="cognome" placeholder="Inserisci il cognome...">
+        </div>
+
+        <div class="form-group">
+            <label for="eta">Età</label>
+            <input type="number" id="eta" placeholder="Es. 18">
+        </div>
+
+        <div class="form-group">
+            <label for="sesso">Sesso</label>
+            <select id="sesso">
+                <option value="Maschio">Maschio</option>
+                <option value="Femmina">Femmina</option>
+                <option value="Altro">Altro</option>
+            </select>
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn btn-save" onclick="salvaDati()">
+                <span>Salva dati</span>
+                <span>&#10003;</span>
+            </button>
+
+            <a href="Pagina2.html" class="btn btn-next">
+                <span>Vai alla Spedizione</span>
+                <span>&rarr;</span>
+            </a>
+        </div>
+    </div>
 
     <script>
         function salvaDati() {
